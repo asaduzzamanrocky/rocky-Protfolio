@@ -16,6 +16,7 @@ import { FloatingActions } from './components/FloatingActions';
 import { DatalinesWithGrid } from './components/neonblade-ui/datalines-with-grid';
 import { ScrollProgressIndicator } from './components/ScrollProgressIndicator';
 import { ServicesSection } from './components/ServicesSection';
+import { HomeCareSection } from './components/HomeCareSection';
 import { ThemeMode } from './types';
 import { AnalyticsService } from './services/analyticsService';
 
@@ -54,7 +55,7 @@ export default function App() {
       { threshold: 0.25 }
     );
 
-    const sectionIds = ['hero', 'services', 'projects', 'about', 'contact'];
+    const sectionIds = ['hero', 'services', 'home-care', 'projects', 'about', 'contact'];
     sectionIds.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -97,6 +98,8 @@ export default function App() {
         />
 
         <ServicesSection theme={theme} />
+
+        <HomeCareSection theme={theme} />
 
         <div className="site-grid-wrapper">
           <div className="pointer-events-none absolute inset-0 z-0 opacity-90" aria-hidden="true">

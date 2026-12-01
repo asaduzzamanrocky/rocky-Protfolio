@@ -32,6 +32,18 @@ export const PERSONAL_INFO = {
 export const PROJECTS: Project[] = [
   // Healthcare Sector
   {
+    id: 'alliance-home-health',
+    title: 'Alliance Home Health Care',
+    domain: 'alhhcare.com',
+    category: 'healthcare',
+    description: 'Home and community support provider in Edina, Minnesota, offering homemaker, companion, respite, independent living and employment services.',
+    longDescription: 'Designed and built a warm, person-centred website that explains a wide range of support services in plain language, organised into six clear service groups. Families and case managers can start an inquiry with a 3-step care-needs form, make a referral, or call directly from any page.',
+    technologies: ['WordPress', 'Elementor', 'Multi-step Forms', 'Responsive Design'],
+    features: ['3-Step Care Inquiry Form', 'Referral Page for Case Managers', 'Six Grouped Service Areas', 'Job Application & Accident Report Forms'],
+    liveUrl: 'https://alhhcare.com',
+    isFeatured: true,
+  },
+  {
     id: 'aabe-healthcare',
     title: 'Aabe Home Healthcare',
     domain: 'aabehomehealthcare.com',
@@ -144,6 +156,41 @@ export const PROJECTS: Project[] = [
   },
 
   // Featured Corporate & Web Solutions
+  {
+    id: 'tanabridge',
+    title: 'TanaBridge Advisory',
+    domain: 'tanabridge.com',
+    category: 'corporate',
+    description: 'Bookkeeping, tax and advisory firm serving small and mid-sized businesses in the Twin Cities, Minnesota.',
+    longDescription: 'Built a clear, trust-focused website for an accounting firm that leads with fixed monthly pricing and fast replies. Each service has its own page, and a 3-step consultation form lets visitors share their details, choose a service and pick a date and time.',
+    technologies: ['WordPress', 'Elementor', 'Multi-step Forms', 'Responsive Design'],
+    features: ['3-Step Consultation Booking Form', 'Six Service Pages', 'FAQ Section', 'Careers & Referral Pages'],
+    liveUrl: 'https://tanabridge.com',
+    isFeatured: true,
+  },
+  {
+    id: 'darlux',
+    title: 'DAR LUX Curtains & Interiors',
+    domain: 'darluxae.com',
+    category: 'corporate',
+    description: 'Made-to-measure curtains, blinds and interior design company with a showroom in Dubai, serving all seven UAE Emirates.',
+    longDescription: 'Designed and built an elegant, lead-focused website that showcases curtain and blind collections, interior design and smart motorized systems. Every section guides visitors toward booking a free home measurement, with quick WhatsApp and call buttons.',
+    technologies: ['WordPress', 'Elementor', 'Lead Generation', 'Responsive Design'],
+    features: ['Free Home Measurement Booking', 'Curtain & Blind Collections', 'Service Area Coverage for 7 Emirates', 'WhatsApp & Click-to-Call'],
+    liveUrl: 'https://darluxae.com',
+    isFeatured: true,
+  },
+  {
+    id: 'pleasant-cafe',
+    title: 'Pleasant Cafe',
+    domain: 'pleasantcafe.org',
+    category: 'corporate',
+    description: 'Neighbourhood coffee shop and community hub in St. Paul, Minnesota, operated by SOMFAM to give local youth hands-on job training.',
+    longDescription: 'Created a welcoming website that tells the cafe’s community story, highlights menu favourites with prices, and makes it easy to plan a visit. A multi-step form handles table reservations, private room bookings, catering and youth program inquiries.',
+    technologies: ['WordPress', 'Elementor', 'Multi-step Forms', 'Responsive Design'],
+    features: ['Table & Event Reservation Form', 'Menu Highlights with Prices', 'Private Meeting Room Booking', 'FAQ Section'],
+    liveUrl: 'https://pleasantcafe.org',
+  },
   {
     id: 'dev-design-grow',
     title: 'Dev Design Grow',
