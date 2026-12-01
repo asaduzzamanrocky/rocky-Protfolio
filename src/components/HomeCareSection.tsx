@@ -11,7 +11,6 @@ interface HomeCareSectionProps {
 
 // Care-sector projects shown in the showcase, in display order.
 const HOME_CARE_PROJECT_IDS = [
-  'alliance-home-health',
   'aabe-healthcare',
   'prestige-homecare',
   'alisam-care',
