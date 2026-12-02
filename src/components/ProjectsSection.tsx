@@ -3,6 +3,7 @@ import { PROJECTS } from '../data/portfolioData';
 import { Project } from '../types';
 import { RevealText, FadeUp } from './Reveal';
 import { AnalyticsService } from '../services/analyticsService';
+import { Floater, Ring, Plus, Cube } from './Floaters';
 
 const CATEGORY_LABEL: Record<Project['category'], string> = {
   healthcare: 'Healthcare',
@@ -32,7 +33,10 @@ export function ProjectsSection() {
   const visible = showAll ? filtered : filtered.slice(0, INITIAL);
 
   return (
-    <section id="work" className="section">
+    <section id="work" className="section has-floaters">
+      <Floater pos={{ top: '3%', right: '34%' }} depth={1.1} className="desk"><Ring size={70} /></Floater>
+      <Floater pos={{ top: '7%', left: '42%' }} depth={0.7} className="muted desk"><Plus size={22} /></Floater>
+      <Floater pos={{ bottom: '6%', left: '2%' }} depth={0.9} className="muted desk"><Cube size={64} /></Floater>
       <div className="wrap">
         <div className="section-head">
           <div>

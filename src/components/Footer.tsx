@@ -1,12 +1,13 @@
 import React from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { Linkedin, Palette, MessageCircle, Globe } from 'lucide-react';
 
 export function Footer() {
   const links = [
-    { label: 'LinkedIn', href: PERSONAL_INFO.links.linkedin },
-    { label: 'Behance', href: PERSONAL_INFO.links.behance },
-    { label: 'WhatsApp', href: PERSONAL_INFO.links.whatsapp },
-    { label: 'Dev Design Grow', href: PERSONAL_INFO.links.agency },
+    { icon: Linkedin, label: 'LinkedIn', href: PERSONAL_INFO.links.linkedin },
+    { icon: Palette, label: 'Behance', href: PERSONAL_INFO.links.behance },
+    { icon: MessageCircle, label: 'WhatsApp', href: PERSONAL_INFO.links.whatsapp },
+    { icon: Globe, label: 'Dev Design Grow', href: PERSONAL_INFO.links.agency },
   ];
   return (
     <footer className="footer">
@@ -22,7 +23,7 @@ export function Footer() {
           <ul className="footer-links">
             {links.map((l) => (
               <li key={l.label}>
-                <a href={l.href} target="_blank" rel="noreferrer noopener">{l.label}</a>
+                <a href={l.href} target="_blank" rel="noreferrer noopener" className="inline-icon"><l.icon size={17} /> {l.label}</a>
               </li>
             ))}
           </ul>

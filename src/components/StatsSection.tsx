@@ -1,5 +1,6 @@
 import React from 'react';
 import { RevealText, FadeUp } from './Reveal';
+import { Floater, Dots, Sphere } from './Floaters';
 
 const STATS = [
   { value: 10, suffix: '+', label: 'Years building websites' },
@@ -10,7 +11,9 @@ const STATS = [
 
 export function StatsSection() {
   return (
-    <section className="section" aria-labelledby="stats-title" style={{ paddingTop: 0 }}>
+    <section className="section has-floaters" aria-labelledby="stats-title" style={{ paddingTop: 0 }}>
+      <Floater pos={{ top: '0%', right: '8%' }} depth={0.8} className="muted desk"><Dots cols={6} rows={4} /></Floater>
+      <Floater pos={{ top: '18%', right: '30%' }} depth={1.3} className="desk"><Sphere size={40} /></Floater>
       <div className="wrap">
         <FadeUp>
           <span className="label">By the numbers</span>

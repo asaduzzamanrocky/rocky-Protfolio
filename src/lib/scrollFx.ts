@@ -121,6 +121,56 @@ export function initScrollFx(): () => void {
         });
       });
 
+      /* ---------- Floating objects ---------- */
+      let removeMove = () => {};
+      const floaters = gsap.utils.toArray<HTMLElement>('.floater');
+      floaters.forEach((el) => {
+        const depth = Number(el.dataset.depth || 1);
+        // idle bob
+        const isChip = !!el.querySelector('.chip');
+        gsap.to(el.querySelector('.floater-i'), {
+          y: gsap.utils.random(-16, 16),
+          x: gsap.utils.random(-8, 8),
+          rotation: isChip ? gsap.utils.random(-3, 3) : gsap.utils.random(-14, 14),
+          duration: gsap.utils.random(3, 5.5),
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+          delay: gsap.utils.random(0, 2),
+        });
+        // scroll parallax: deeper objects travel further
+        const section = el.closest('section') ?? el.parentElement!;
+        gsap.fromTo(el, { y: 60 * depth }, {
+          y: -140 * depth,
+          ease: 'none',
+          scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+        });
+      });
+
+      // Hero: objects follow the mouse at their own depth (desktop only)
+      const heroEl = document.querySelector<HTMLElement>('.hero');
+      if (desktop && heroEl) {
+        const movers = gsap.utils.toArray<HTMLElement>('.hero .floater').map((el) => {
+          const depth = Number(el.dataset.depth || 1);
+          const m = el.querySelector<HTMLElement>('.floater-m')!;
+          return {
+            depth,
+            x: gsap.quickTo(m, 'x', { duration: 0.9, ease: 'power3.out' }),
+            y: gsap.quickTo(m, 'y', { duration: 0.9, ease: 'power3.out' }),
+          };
+        });
+        const onMove = (e: MouseEvent) => {
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          movers.forEach((mv) => {
+            mv.x(nx * 50 * mv.depth);
+            mv.y(ny * 36 * mv.depth);
+          });
+        };
+        heroEl.addEventListener('mousemove', onMove);
+        removeMove = () => heroEl.removeEventListener('mousemove', onMove);
+      }
+
       /* ---------- Section headings: gentle depth drift ---------- */
       gsap.utils.toArray<HTMLElement>('.heading, .contact-heading').forEach((h) => {
         gsap.fromTo(h, { yPercent: 12 }, {
@@ -134,7 +184,10 @@ export function initScrollFx(): () => void {
       const refresh = () => ScrollTrigger.refresh();
       window.addEventListener('load', refresh);
       document.fonts?.ready.then(refresh);
-      return () => window.removeEventListener('load', refresh);
+      return () => {
+        window.removeEventListener('load', refresh);
+        removeMove();
+      };
     }
   );
 

@@ -4,6 +4,8 @@ import confetti from 'canvas-confetti';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { AnalyticsService } from '../services/analyticsService';
 import { RevealText, FadeUp } from './Reveal';
+import { ArrowUpRight, MessageCircle, MapPin } from 'lucide-react';
+import { Floater, SpinBadge, Cube, Sphere, Plus } from './Floaters';
 
 const SERVICES = ['Build a website', 'Fix a website', 'Redesign a website', 'Improve a website', 'Custom development'];
 
@@ -31,7 +33,10 @@ export function ContactSection() {
   }, [state.succeeded, state.errors]);
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section has-floaters">
+      <Floater pos={{ top: '8%', left: '40%' }} depth={0.9} className="muted desk"><Cube size={78} /></Floater>
+      <Floater pos={{ bottom: '14%', left: '46%' }} depth={1.3} className="desk"><Sphere size={52} /></Floater>
+      <Floater pos={{ top: '4%', right: '6%' }} depth={0.6} className="soft desk"><Plus size={24} /></Floater>
       <div className="wrap contact-grid">
         <div>
           <FadeUp>
@@ -45,10 +50,13 @@ export function ContactSection() {
             </p>
           </FadeUp>
           <FadeUp delay={0.25}>
-            <a className="email-link" href={`mailto:${PERSONAL_INFO.email}`}>
-              {PERSONAL_INFO.email}
-              <span className="arrow" aria-hidden="true">↗</span>
-            </a>
+            <div className="contact-cta-row">
+              <a className="email-link" href={`mailto:${PERSONAL_INFO.email}`}>
+                {PERSONAL_INFO.email}
+                <span className="arrow" aria-hidden="true">↗</span>
+              </a>
+              <SpinBadge text="Start a project • Start a project • " icon={ArrowUpRight} href={`mailto:${PERSONAL_INFO.email}`} />
+            </div>
             <div className="contact-lines">
               <a
                 href={PERSONAL_INFO.links.whatsapp}
@@ -56,9 +64,9 @@ export function ContactSection() {
                 rel="noreferrer noopener"
                 onClick={() => AnalyticsService.trackEvent('whatsapp_click', 'Contact section')}
               >
-                WhatsApp: {PERSONAL_INFO.phone}
+                <span className="inline-icon"><MessageCircle size={18} /> WhatsApp: {PERSONAL_INFO.phone}</span>
               </a>
-              <span>Based in {PERSONAL_INFO.location}, working with US, UK and Australian time zones.</span>
+              <span className="inline-icon"><MapPin size={18} /> Based in {PERSONAL_INFO.location}, working with US, UK and Australian time zones.</span>
             </div>
           </FadeUp>
         </div>

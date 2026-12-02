@@ -1052,3 +1052,156 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Floating objects & icons
+   ------------------------------------------------------------------ */
+.has-floaters {
+  position: relative;
+}
+.has-floaters > .wrap {
+  position: relative;
+  z-index: 2;
+}
+.floater {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+.floater-m,
+.floater-i {
+  will-change: transform;
+}
+.floater.front { z-index: 25; }
+.floater.back { z-index: 15; }
+.floater.desk { display: none; }
+@media (min-width: 900px) {
+  .floater.desk { display: block; }
+  .floater.mob { display: none; }
+}
+.shape { display: block; color: var(--accent); }
+.floater.muted .shape { color: var(--line-strong); }
+.floater.soft { opacity: 0.55; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.95rem 0.4rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(18, 20, 18, 0.72);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.chip-icon {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #04110a;
+}
+
+/* Icon badges used in lists */
+.icon-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--line-strong);
+  color: var(--accent);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.4s var(--ease-out-expo);
+}
+.service-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.service-item:hover .icon-badge {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #04110a;
+  transform: rotate(-8deg) scale(1.06);
+}
+.process-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.process-step .icon-badge {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+.inline-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.inline-icon svg { color: var(--accent); flex: none; }
+
+/* Rotating badge */
+.spin-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 8.5rem;
+  height: 8.5rem;
+  flex: none;
+}
+.spin-text {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 16s linear infinite;
+}
+.spin-text text {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: 3.5px;
+  fill: var(--fg);
+  text-transform: uppercase;
+}
+.spin-icon {
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #04110a;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.spin-badge:hover .spin-icon {
+  transform: rotate(45deg) scale(1.08);
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.contact-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 2.5rem;
+}
+.contact-cta-row .email-link {
+  margin-top: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin-text { animation: none; }
+}
+.hero-floaters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
