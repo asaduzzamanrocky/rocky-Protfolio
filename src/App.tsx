@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Lenis from 'lenis';
+import { initScrollFx, gsap, ScrollTrigger } from './lib/scrollFx';
+import { ScrollBand } from './components/ScrollBand';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { Marquee } from './components/Marquee';
@@ -17,19 +19,23 @@ const SECTION_IDS = ['hero', 'services', 'work', 'experience', 'contact'];
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
 
-  // Smooth scrolling (skipped when the visitor prefers reduced motion)
+  // Smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const lenis = new Lenis({ smoothWheel: true, anchors: { offset: -72 } });
-    let id = 0;
-    const raf = (t: number) => {
-      lenis.raf(t);
-      id = requestAnimationFrame(raf);
-    };
-    id = requestAnimationFrame(raf);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lenis: Lenis | null = null;
+    let tick: ((t: number) => void) | null = null;
+    if (!reduce) {
+      lenis = new Lenis({ smoothWheel: true, anchors: { offset: -72 } });
+      lenis.on('scroll', ScrollTrigger.update);
+      tick = (t: number) => lenis!.raf(t * 1000);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    }
+    const cleanupFx = initScrollFx();
     return () => {
-      cancelAnimationFrame(id);
-      lenis.destroy();
+      cleanupFx();
+      if (tick) gsap.ticker.remove(tick);
+      lenis?.destroy();
     };
   }, []);
 
@@ -60,6 +66,7 @@ export default function App() {
         <ProjectsSection />
         <StatsSection />
         <ExperienceSection />
+        <ScrollBand />
         <ContactSection />
       </main>
       <Footer />

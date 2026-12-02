@@ -49,13 +49,14 @@ export function ServicesSection() {
           <FadeUp>
             <span className="label">How I work</span>
           </FadeUp>
+          <div className="process-bar" aria-hidden="true"><span /></div>
           <ol className="process-steps">
             {STEPS.map((s, i) => (
-              <FadeUp as="li" key={s.title} className="process-step" delay={i * 0.08}>
+              <li key={s.title} className="process-step">
                 <span className="n">{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.description}</p>
-              </FadeUp>
+              </li>
             ))}
           </ol>
         </div>

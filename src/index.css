@@ -357,11 +357,13 @@ html.lenis body {
 .hero-portrait-wrap {
   position: absolute;
   z-index: 20;
-  left: 50%;
+  inset-inline: 0;
   bottom: 0;
-  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
   pointer-events: none;
   user-select: none;
+  will-change: transform;
 }
 .hero-portrait {
   height: min(60svh, 40rem);
@@ -391,6 +393,7 @@ html.lenis body {
   transform: translateY(7%);
   white-space: nowrap;
   pointer-events: none;
+  will-change: transform;
 }
 .hero-foot {
   position: absolute;
@@ -549,12 +552,23 @@ html.lenis body {
 .process {
   margin-top: clamp(4rem, 8vw, 7rem);
 }
+.process-bar {
+  margin-top: 2rem;
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.process-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+}
 .process-steps {
   list-style: none;
-  margin: 2rem 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
-  border-top: 1px solid var(--line);
 }
 .process-step {
   padding: 1.75rem 0;
@@ -736,6 +750,27 @@ html.lenis body {
 /* ------------------------------------------------------------------
    Experience
    ------------------------------------------------------------------ */
+.xp-wrap {
+  position: relative;
+}
+.xp-progress {
+  position: absolute;
+  left: -1.5rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+  display: none;
+}
+.xp-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 50% 0;
+}
+@media (min-width: 1200px) {
+  .xp-progress { display: block; }
+}
 .xp-list {
   list-style: none;
   margin: clamp(2.5rem, 5vw, 4rem) 0 0;
@@ -788,6 +823,26 @@ html.lenis body {
   .xp-row {
     grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.15fr);
   }
+}
+
+/* ------------------------------------------------------------------
+   Scroll band
+   ------------------------------------------------------------------ */
+.scroll-band {
+  overflow: hidden;
+  padding-block: clamp(3rem, 6vw, 6rem);
+  border-block: 1px solid var(--line);
+}
+.scroll-band-line {
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(4rem, 13vw, 13rem);
+  line-height: 0.92;
+  will-change: transform;
+}
+.scroll-band-line.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
 }
 
 /* ------------------------------------------------------------------

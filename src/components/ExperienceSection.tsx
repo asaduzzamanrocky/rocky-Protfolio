@@ -11,6 +11,8 @@ export function ExperienceSection() {
         </FadeUp>
         <RevealText className="display heading" lines={['Where I’ve', 'worked.']} />
 
+        <div className="xp-wrap">
+        <div className="xp-progress" aria-hidden="true"><span /></div>
         <ol className="xp-list">
           {EXPERIENCES.map((x, i) => {
             const [start, end] = x.period.split(/\s+[–-]\s+/);
@@ -40,6 +42,7 @@ export function ExperienceSection() {
             );
           })}
         </ol>
+        </div>
       </div>
     </section>
   );
