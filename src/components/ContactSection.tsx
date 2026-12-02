@@ -6,6 +6,7 @@ import { AnalyticsService } from '../services/analyticsService';
 import { RevealText, FadeUp } from './Reveal';
 import { ArrowUpRight, MessageCircle, MapPin } from 'lucide-react';
 import { Floater, SpinBadge, Cube, Sphere, Plus } from './Floaters';
+import { ParticleWave } from './ParticleWave';
 
 const SERVICES = ['Build a website', 'Fix a website', 'Redesign a website', 'Improve a website', 'Custom development'];
 
@@ -34,6 +35,7 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="section has-floaters">
+      <ParticleWave />
       <Floater pos={{ top: '8%', left: '40%' }} depth={0.9} className="muted desk"><Cube size={78} /></Floater>
       <Floater pos={{ bottom: '14%', left: '46%' }} depth={1.3} className="desk"><Sphere size={52} /></Floater>
       <Floater pos={{ top: '4%', right: '6%' }} depth={0.6} className="soft desk"><Plus size={24} /></Floater>
